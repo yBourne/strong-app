@@ -10,6 +10,11 @@
   - login success
   - login wrong password rejected
   - `/api/me` requires token
+- Backend Phase 1:
+  - `GET /healthz` returns 200 without auth
+  - startup migration creates `users` table
+  - auth endpoints return `{ "error": "message" }` on failures
+  - malformed or missing bearer token returns 401
 - Exercises:
   - create trims name
   - create dedupes case-insensitively per user

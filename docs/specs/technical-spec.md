@@ -35,14 +35,23 @@
 - Repositories own SQL and row mapping.
 - Services own validation and idempotent behavior.
 - Handlers own request parsing, auth context extraction, status code mapping.
+- Backend Phase 1 scope:
+  - introduce `internal/db` for Postgres pool and SQL migration execution
+  - introduce `internal/repository/users.go`
+  - introduce `internal/service/auth.go`
+  - introduce `internal/api/router.go`, auth handlers, auth middleware, and health handler
+  - wire `cmd/server/main.go` to a real router
+- Backend Phase 1 exclusions:
+  - exercises, templates, workouts, and history handlers remain planned but unimplemented
+  - frontend API integration is not part of this phase
 
 ## 5. Test Plan
 - Unit tests:
   - auth helpers
   - validation helpers
 - Integration tests:
-  - repository/service behavior against Postgres
-  - HTTP API behavior through in-memory server + test database
+  - auth repository/service behavior against Postgres
+  - HTTP auth API behavior through `httptest.Server` + test database
 
 ## 6. Risks and Assumptions
 - Assumption:

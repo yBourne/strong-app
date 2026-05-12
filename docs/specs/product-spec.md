@@ -59,7 +59,8 @@
 ## 4. Implementation Plan
 - Milestones:
   - 完成 backend spec 与执行计划。
-  - 完成后端数据库、repository、service、HTTP API 和测试。
+  - Backend Phase 1: 完成可启动 API 基础设施、Postgres 迁移、健康检查、注册、登录、`/api/me`。
+  - Backend Phase 2: 完成动作库、模板、训练和历史 API。
   - 完成前端联调与浏览器验收。
 - Dependency order:
   - schema -> repository -> service -> auth middleware -> handlers -> integration tests -> frontend wiring
