@@ -1,11 +1,19 @@
 # strong-app-api
 
-Go backend scaffold for the multi-user web version of Strong App.
+Go backend for the multi-user web version of Strong App.
 
-## Status
+## Backend Phase 1
 
-- Database schema and validation test baseline are in place.
-- Auth, repository, and HTTP server wiring are scaffolded but not fully connected yet.
+Implemented:
+- Postgres migration bootstrap
+- `GET /healthz`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/me`
+
+Validation:
+- `go test ./...`
+- Optional DB-backed tests: `TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/strong_app?sslmode=disable go test ./...`
 
 ## Local dev
 

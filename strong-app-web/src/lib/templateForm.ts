@@ -1,6 +1,7 @@
 import type { CreateTemplateInput } from "../types/models";
 
 export interface ExerciseDraft {
+  id: string;
   exerciseName: string;
   setsText: string;
   repsText: string;
@@ -14,12 +15,62 @@ export interface ExerciseErrors {
   weightText?: string;
 }
 
-export const DEFAULT_EXERCISE_DRAFT: ExerciseDraft = {
-  exerciseName: "",
-  setsText: "3",
-  repsText: "8",
-  weightText: "40",
-};
+let nextExerciseDraftId = 0;
+
+function createExerciseDraftId() {
+  nextExerciseDraftId += 1;
+  return `exercise-draft-${nextExerciseDraftId}`;
+}
+
+export function createExerciseDraft(overrides?: Partial<Omit<ExerciseDraft, "id">>): ExerciseDraft {
+  return {
+    id: createExerciseDraftId(),
+    exerciseName: "",
+    setsText: "3",
+    repsText: "8",
+    weightText: "40",
+    ...overrides,
+  };
+}
+
+export const DEFAULT_EXERCISE_DRAFT: ExerciseDraft = createExerciseDraft();
+
+export function appendExerciseDraft(exercises: ExerciseDraft[]): ExerciseDraft[] {
+  return [...exercises, createExerciseDraft()];
+}
+
+export function removeExerciseDraft(exercises: ExerciseDraft[], index: number): ExerciseDraft[] {
+  if (exercises.length <= 1) {
+    return exercises;
+  }
+  return exercises.filter((_, itemIndex) => itemIndex !== index);
+}
+
+export function duplicateExerciseDraft(exercises: ExerciseDraft[], index: number): ExerciseDraft[] {
+  const item = exercises[index];
+  if (!item) {
+    return exercises;
+  }
+  const next = [...exercises];
+  next.splice(index + 1, 0, createExerciseDraft({
+    exerciseName: item.exerciseName,
+    setsText: item.setsText,
+    repsText: item.repsText,
+    weightText: item.weightText,
+  }));
+  return next;
+}
+
+export function moveExerciseDraft(exercises: ExerciseDraft[], index: number, direction: -1 | 1): ExerciseDraft[] {
+  const targetIndex = index + direction;
+  if (targetIndex < 0 || targetIndex >= exercises.length) {
+    return exercises;
+  }
+  const next = [...exercises];
+  const [item] = next.splice(index, 1);
+  next.splice(targetIndex, 0, item);
+  return next;
+}
 
 export function getTemplateNameError(name: string): string | null {
   if (!name.trim()) {

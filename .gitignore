@@ -1,3 +1,5 @@
+.DS_Store
+.idea/
 strong-app-web/node_modules/
 strong-app-web/dist/
 strong-app-web/tsconfig.tsbuildinfo

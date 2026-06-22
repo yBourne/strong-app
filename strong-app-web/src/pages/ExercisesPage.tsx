@@ -6,6 +6,7 @@ export function ExercisesPage() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [name, setName] = useState("");
   const [muscleGroup, setMuscleGroup] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   async function refresh() {
     const items = await api.listExercises(true);
@@ -18,10 +19,25 @@ export function ExercisesPage() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    await api.createExercise(name, muscleGroup || null);
-    setName("");
-    setMuscleGroup("");
-    await refresh();
+    try {
+      await api.createExercise(name, muscleGroup || null);
+      setName("");
+      setMuscleGroup("");
+      setError(null);
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create exercise");
+    }
+  }
+
+  async function handleArchive(exerciseID: string) {
+    try {
+      await api.archiveExercise(exerciseID);
+      setError(null);
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to archive exercise");
+    }
   }
 
   return (
@@ -33,12 +49,16 @@ export function ExercisesPage() {
         <input value={muscleGroup} onChange={(e) => setMuscleGroup(e.target.value)} placeholder="Muscle group" />
         <button type="submit">Add</button>
       </form>
+      {error ? <p className="error">{error}</p> : null}
       <div className="card-grid">
         {exercises.map((exercise) => (
           <article className="card" key={exercise.id}>
             <h3>{exercise.name}</h3>
             <p>{exercise.muscleGroup ?? "Unassigned"}</p>
             <p>{exercise.archived ? "Archived" : "Active"}</p>
+            {!exercise.archived ? (
+              <button type="button" onClick={() => handleArchive(exercise.id)}>Archive</button>
+            ) : null}
           </article>
         ))}
       </div>

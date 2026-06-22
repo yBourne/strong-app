@@ -81,3 +81,11 @@
   - `docker compose up -d`
   - `go run ./cmd/server`
   - `curl http://localhost:8080/healthz`
+
+## 8. Status
+- Implemented on May 12, 2026.
+- Verified with:
+  - `go test ./internal/db -run TestRunMigrationsCreatesUsersTable`
+  - `go test ./internal/repository -run TestUserRepositoryCreateAndFindByEmail`
+  - `go test ./internal/service -run TestAuthServiceRegisterNormalizesEmail`
+  - `go test ./internal/api -run TestRegisterLoginAndMe`

@@ -35,6 +35,8 @@ button { cursor: pointer; }
 .content { padding: 32px; }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; color: #38bdf8; font-size: 0.78rem; }
 .page-header { display: flex; justify-content: space-between; gap: 16px; align-items: end; }
+.action-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.empty-state { display: grid; gap: 16px; max-width: 480px; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
 .card, .auth-card {
   background: rgba(15, 23, 42, 0.8);
@@ -42,6 +44,30 @@ button { cursor: pointer; }
   border-radius: 22px;
   padding: 18px;
 }
+.form-card { gap: 14px; display: grid; }
+.exercise-card-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.exercise-card-header h3 { margin: 0; }
+.exercise-summary { color: #94a3b8; font-size: 0.92rem; }
+.field-stack { display: grid; gap: 8px; }
+.field-label { font-size: 0.8rem; color: #94a3b8; letter-spacing: 0.04em; text-transform: uppercase; }
+.editor-actions { margin-top: 4px; }
+.summary-card { margin-top: 20px; display: grid; gap: 10px; }
+.summary-card p { margin: 0; }
+.set-detail { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.status-pill {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}
+.status-pill.done {
+  color: #bbf7d0;
+  border-color: rgba(74, 222, 128, 0.3);
+  background: rgba(34, 197, 94, 0.12);
+}
+.danger-button { color: #fecaca; border-color: rgba(248, 113, 113, 0.35); }
 .left { text-align: left; }
 .form-stack { display: grid; gap: 16px; margin-top: 20px; }
 .inline-grid, .set-row { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }

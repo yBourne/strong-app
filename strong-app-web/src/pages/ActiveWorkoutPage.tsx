@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import type { TemplateSummary, WorkoutSessionDetail } from "../types/models";
 
 const TIMER_KEY = "strong_app_rest_timer";
 
 export function ActiveWorkoutPage() {
+  const navigate = useNavigate();
   const [session, setSession] = useState<WorkoutSessionDetail | null>(null);
   const [templates, setTemplates] = useState<TemplateSummary[]>([]);
   const [draftMap, setDraftMap] = useState<Record<string, { reps: string; weight: string }>>({});
@@ -61,7 +63,7 @@ export function ActiveWorkoutPage() {
     if (!session) return;
     await api.completeWorkout(session.id);
     localStorage.removeItem(TIMER_KEY);
-    await refresh();
+    navigate("/history");
   }
 
   if (!session) {

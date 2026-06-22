@@ -76,6 +76,11 @@ export const api = {
       body: JSON.stringify(input),
     });
   },
+  deleteTemplate(id: string) {
+    return request<void>(`/templates/${id}`, {
+      method: "DELETE",
+    });
+  },
   listExercises(includeArchived = false) {
     const qs = includeArchived ? "?includeArchived=true" : "";
     return request<Exercise[]>(`/exercises${qs}`);
