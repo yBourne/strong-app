@@ -201,4 +201,108 @@ describe("main entry routes", () => {
     expect(api.archiveExercise).toHaveBeenCalledWith("exercise-1");
     expect(await screen.findByText("Archived")).toBeTruthy();
   });
+
+  test("shows the backend archive constraint error", async () => {
+    window.history.pushState({}, "", "/exercises");
+    api.listExercises.mockResolvedValue([
+      {
+        id: "exercise-1",
+        name: "Bench Press",
+        muscleGroup: "Chest",
+        isCustom: true,
+        archived: false,
+        createdAt: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    api.archiveExercise.mockRejectedValue(new Error("exercise is used by template/history and cannot be archived"));
+
+    await import("./main");
+
+    await userEvent.click(await screen.findByRole("button", { name: "Archive" }));
+
+    expect(await screen.findByText("exercise is used by template/history and cannot be archived")).toBeTruthy();
+    expect(await screen.findByText("Active")).toBeTruthy();
+  });
+
+  test("restores and displays an active workout rest timer from local storage", async () => {
+    window.history.pushState({}, "", "/workout/active");
+    localStorage.setItem("strong_app_rest_timer", String(Date.now() + 45_000));
+    api.getActiveWorkout.mockResolvedValue({
+      id: "workout-1",
+      templateId: "template-1",
+      templateSnapshotName: "Upper A",
+      status: "active",
+      startedAt: "2026-01-01T00:00:00Z",
+      endedAt: null,
+      exercises: [{
+        id: "exercise-1",
+        exerciseId: "exercise-1",
+        exerciseNameSnapshot: "Bench Press",
+        order: 0,
+        sets: [{
+          id: "set-1",
+          order: 0,
+          plannedReps: 5,
+          plannedWeight: 80,
+          actualReps: null,
+          actualWeight: null,
+          isCompleted: false,
+          completedAt: null,
+        }],
+      }],
+    });
+
+    await import("./main");
+
+    expect(await screen.findByText(/Rest timer:/)).toBeTruthy();
+    expect(await screen.findByText("Upper A")).toBeTruthy();
+  });
+
+  test("renders history detail summary and set statuses", async () => {
+    window.history.pushState({}, "", "/history/workout-1");
+    api.getWorkout.mockResolvedValue({
+      id: "workout-1",
+      templateId: "template-1",
+      templateSnapshotName: "Upper A",
+      status: "completed",
+      startedAt: "2026-01-01T00:00:00Z",
+      endedAt: "2026-01-01T01:00:00Z",
+      exercises: [{
+        id: "exercise-1",
+        exerciseId: "exercise-1",
+        exerciseNameSnapshot: "Bench Press",
+        order: 0,
+        sets: [
+          {
+            id: "set-1",
+            order: 0,
+            plannedReps: 5,
+            plannedWeight: 80,
+            actualReps: 5,
+            actualWeight: 80,
+            isCompleted: true,
+            completedAt: "2026-01-01T00:10:00Z",
+          },
+          {
+            id: "set-2",
+            order: 1,
+            plannedReps: 5,
+            plannedWeight: 82.5,
+            actualReps: null,
+            actualWeight: null,
+            isCompleted: false,
+            completedAt: null,
+          },
+        ],
+      }],
+    });
+
+    await import("./main");
+
+    expect(await screen.findByText("History Detail")).toBeTruthy();
+    expect(await screen.findByText("Status: completed")).toBeTruthy();
+    expect(await screen.findByText("Progress: 1/2 sets completed")).toBeTruthy();
+    expect(await screen.findByText("Completed")).toBeTruthy();
+    expect(await screen.findByText("Planned")).toBeTruthy();
+  });
 });

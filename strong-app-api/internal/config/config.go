@@ -12,7 +12,7 @@ type Config struct {
 func Load() Config {
 	return Config{
 		Port:           envOrDefault("PORT", "8080"),
-		DatabaseURL:    envOrDefault("DATABASE_URL", "postgres://yongbo.xue:postgres@localhost:5432/strong_app?sslmode=disable"),
+		DatabaseURL:    envOrDefault("DATABASE_URL", "postgres://postgres:postgres@localhost:5433/strong_app?sslmode=disable"),
 		JWTSecret:      envOrDefault("JWT_SECRET", "dev-secret"),
 		FrontendOrigin: envOrDefault("FRONTEND_ORIGIN", "http://localhost:5173"),
 	}
